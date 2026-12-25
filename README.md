@@ -2,8 +2,7 @@
 
 ## Description
 
-**Propane Remover** is a mod for *Single Player Tushonka* that removes the yellow propane tanks that explode when shot.
-Other tanks are left alone.
+**Propane Remover** is a mod for *Single Player Tushonka* that removes exploding orange propane tanks and exploding red fire extinguishers.
 
 ## Installation
 
