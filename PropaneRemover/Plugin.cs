@@ -1,7 +1,7 @@
 ﻿using BepInEx;
-using SPTPropaneRemover.Patches;
+using PropaneRemover.Patches;
 
-namespace SPTPropaneRemover
+namespace PropaneRemover
 {
     [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
     public class Plugin : BaseUnityPlugin

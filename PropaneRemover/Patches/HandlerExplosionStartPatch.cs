@@ -3,7 +3,7 @@ using HarmonyLib;
 using SPT.Reflection.Patching;
 using System.Reflection;
 
-namespace SPTPropaneRemover.Patches
+namespace PropaneRemover.Patches
 {
     public class HandlerExplosionStartPatch : ModulePatch
     {

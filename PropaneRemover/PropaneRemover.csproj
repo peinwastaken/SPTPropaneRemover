@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <TargetFramework>netstandard2.1</TargetFramework>
-        <Product>SPTPropaneRemover</Product>
+        <Product>PropaneRemover</Product>
         <Version>1.1.0</Version>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
@@ -9,9 +9,9 @@
             https://api.nuget.org/v3/index.json;
             https://nuget.bepinex.dev/v3/index.json
         </RestoreAdditionalProjectSources>
-        <RootNamespace>SPTPropaneRemover</RootNamespace>
+        <RootNamespace>PropaneRemover</RootNamespace>
         <BepInExPluginGuid>com.pein.propaneremover</BepInExPluginGuid>
-        <PackageId>SPTPropaneRemover</PackageId>
+        <PackageId>PropaneRemover</PackageId>
     </PropertyGroup>
 
     <ItemGroup>
@@ -34,6 +34,6 @@
 
     <Target Name="ValidateSPTPath" BeforeTargets="ResolveAssemblyReferences" Condition="'$(DesignTimeBuild)' != 'true'">
         <Error Condition="!Exists('$(SPTPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll')"
-               Text="SPTPath '$(SPTPath)' is not set or is not an SPT installation. Copy SPTPropaneRemover.csproj.user.example to SPTPropaneRemover.csproj.user and set your SPT path." />
+               Text="SPTPath '$(SPTPath)' is not set or is not an SPT installation. Copy PropaneRemover.csproj.user.example to PropaneRemover.csproj.user and set your SPT path." />
     </Target>
 </Project>
