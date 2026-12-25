@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <Product>Propane Remover</Product>
+    <Version>1.2.0</Version>
+    <Authors>peinwastaken, Tosox</Authors>
+    <Company>https://github.com/peinwastaken/SPTPropaneRemover</Company>
+    <Copyright>Copyright © peinwastaken, Tosox 2026</Copyright>
+    <ModFolder>PropaneRemover</ModFolder>
+    <ModGuid>com.pein.propaneremover</ModGuid>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+  </PropertyGroup>
+  <Import Project="Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+</Project>

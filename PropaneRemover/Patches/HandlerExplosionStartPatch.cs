@@ -1,11 +1,11 @@
 using EFT.GameTriggers;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 
-namespace SPTPropaneRemover.Patches
+namespace PropaneRemover.Patches
 {
-    public class HandlerExplosionStartPatch : ModulePatch
+    internal class HandlerExplosionStartPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
@@ -13,7 +13,7 @@ namespace SPTPropaneRemover.Patches
         }
 
         [PatchPostfix]
-        private static void PatchPostfix(HandlerExplosion __instance)
+        public static void Postfix(HandlerExplosion __instance)
         {
             __instance.gameObject.SetActive(false);
         }
