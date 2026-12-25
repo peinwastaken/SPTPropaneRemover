@@ -1,39 +1,19 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-        <TargetFramework>netstandard2.1</TargetFramework>
-        <Product>PropaneRemover</Product>
-        <Version>1.1.0</Version>
-        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <LangVersion>latest</LangVersion>
-        <RestoreAdditionalProjectSources>
-            https://api.nuget.org/v3/index.json;
-            https://nuget.bepinex.dev/v3/index.json
-        </RestoreAdditionalProjectSources>
-        <RootNamespace>PropaneRemover</RootNamespace>
-        <BepInExPluginGuid>com.pein.propaneremover</BepInExPluginGuid>
-        <PackageId>PropaneRemover</PackageId>
-    </PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
+    <RootNamespace>PropaneRemover</RootNamespace>
+    <AssemblyName>PropaneRemover</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
+    <RestoreAdditionalProjectSources>https://nuget.sp-tushonka.com/v3/index.json</RestoreAdditionalProjectSources>
+  </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all"/>
-        <PackageReference Include="BepInEx.Core" Version="5.*"/>
-        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*"/>
-        <PackageReference Include="UnityEngine.Modules" Version="2022.3.43" IncludeAssets="compile"/>
-    </ItemGroup>
-
-    <ItemGroup>
-      <Reference Include="Assembly-CSharp">
-        <HintPath>$(SPTPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
-        <Private>False</Private>
-      </Reference>
-      <Reference Include="spt-reflection">
-        <HintPath>$(SPTPath)\BepInEx\plugins\spt\spt-reflection.dll</HintPath>
-        <Private>False</Private>
-      </Reference>
-    </ItemGroup>
-
-    <Target Name="ValidateSPTPath" BeforeTargets="ResolveAssemblyReferences" Condition="'$(DesignTimeBuild)' != 'true'">
-        <Error Condition="!Exists('$(SPTPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll')"
-               Text="SPTPath '$(SPTPath)' is not set or is not an SPT installation. Copy PropaneRemover.csproj.user.example to PropaneRemover.csproj.user and set your SPT path." />
-    </Target>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.94" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="EscapeFromTushonka.GameLibs" Version="1.3.5.1-48982.8" PrivateAssets="all" />
+    <PackageReference Include="SPTushonka.Modules" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

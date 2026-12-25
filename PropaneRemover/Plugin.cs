@@ -1,14 +1,18 @@
-﻿using BepInEx;
+using BepInEx;
+using BepInEx.Unity.IL2CPP;
 using PropaneRemover.Patches;
 
 namespace PropaneRemover
 {
-    [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
-        internal void Awake()
+        public override void Load()
         {
             new HandlerExplosionStartPatch().Enable();
+
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }

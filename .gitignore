@@ -429,3 +429,5 @@ FodyWeavers.xsd
 
 .idea/
 Release/
+Directory.Build.local.props
+dist/
